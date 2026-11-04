@@ -127,7 +127,7 @@ The arithmetic mean of periodic returns is not the compounded growth rate.
 ```math
 \begin{aligned}
 E[R] &= \sum_s p_s R_s,\\
-\operatorname{Var}(R) &= E\!\left[(R-E[R])^2\right],\\
+\mathrm{Var}(R) &= E\!\left[(R-E[R])^2\right],\\
 A(W) &= -\frac{u''(W)}{u'(W)}.
 \end{aligned}
 ```
@@ -195,7 +195,7 @@ For the unrestricted global-minimum-variance portfolio, when $\Sigma$ is inverti
 **Relationships:** The Sharpe ratio, using matched time horizons, is
 
 ```math
-\operatorname{Sharpe}=\frac{E[R_p]-r_f}{\sigma_p}.
+\mathrm{Sharpe}=\frac{E[R_p]-r_f}{\sigma_p}.
 ```
 
 The capital allocation line, for positive exposure to a risky portfolio, is
@@ -218,7 +218,7 @@ Interpret these measures cautiously for non-normal, asymmetric or illiquid retur
 
 ```math
 \begin{aligned}
-\beta_i &= \frac{\operatorname{Cov}(R_i,R_M)}{\operatorname{Var}(R_M)},\\
+\beta_i &= \frac{\mathrm{Cov}(R_i,R_M)}{\mathrm{Var}(R_M)},\\
 E[R_i] &= r_f+\beta_i\left(E[R_M]-r_f\right).
 \end{aligned}
 ```
@@ -251,8 +251,8 @@ Interpret alpha subject to estimation error and the benchmark's assumptions.
 
 ```math
 \begin{aligned}
-IR &= \frac{E[R_p-R_b]}{\operatorname{SD}(R_p-R_b)},\\
-\operatorname{Treynor} &= \frac{E[R_p]-r_f}{\beta_p}.
+IR &= \frac{E[R_p-R_b]}{\mathrm{SD}(R_p-R_b)},\\
+\mathrm{Treynor} &= \frac{E[R_p]-r_f}{\beta_p}.
 \end{aligned}
 ```
 

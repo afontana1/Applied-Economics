@@ -54,13 +54,13 @@ A high **standalone volatility** holding can have a small or negative marginal e
 For a benchmark return $R_b$ and portfolio return $R_p$, active risk is:
 
 ```math
-\mathrm{TE}=\sqrt{\operatorname{Var}(R_p-R_b)}.
+\mathrm{TE}=\sqrt{\mathrm{Var}(R_p-R_b)}.
 ```
 
 For a simple one-factor market model:
 
 ```math
-\beta_i=\frac{\operatorname{Cov}(R_i,R_M)}{\operatorname{Var}(R_M)}.
+\beta_i=\frac{\mathrm{Cov}(R_i,R_M)}{\mathrm{Var}(R_M)}.
 ```
 
 Beta measures **systematic market sensitivity**, not total portfolio loss. Expand to multivariate traded or statistical factors when appropriate; include factor-definition, sample, standard error and regime-stability diagnostics. Track **concentration, drawdown, turnover, liquidity and leverage** alongside volatility. A realized maximum drawdown is path- and sample-dependent, not a maximum possible future loss.
@@ -70,8 +70,8 @@ Beta measures **systematic market sensitivity**, not total portfolio loss. Expan
 Let $L$ be a **monetary loss** over a specified horizon, positive for a loss, and let $Q_u(L)$ be its quantile at probability $u$. For confidence level $\alpha$:
 
 ```math
-\operatorname{VaR}_{\alpha}(L)=Q_{\alpha}(L),\qquad
-\operatorname{ES}_{\alpha}(L)=\frac{1}{1-\alpha}\int_{\alpha}^{1}Q_u(L)\,du.
+\mathrm{VaR}_{\alpha}(L)=Q_{\alpha}(L),\qquad
+\mathrm{ES}_{\alpha}(L)=\frac{1}{1-\alpha}\int_{\alpha}^{1}Q_u(L)\,du.
 ```
 
 For continuous losses, expected shortfall equals the conditional mean above the VaR threshold. The quantile-integral definition also handles discrete distributions and probability masses correctly. **VaR is a threshold, not a maximum loss**; ES is a modeled tail average, not a worst-case bound.
@@ -86,8 +86,8 @@ For continuous losses, expected shortfall equals the conditional mean above the 
 **Illustrative normal-model calculation** for portfolio value $V$, mean return $\mu_h$ and return volatility $\sigma_h$ at the **same horizon**:
 
 ```math
-\operatorname{VaR}_{\alpha}\approx V\left(z_{\alpha}\sigma_h-\mu_h\right),\qquad
-\operatorname{ES}_{\alpha}\approx V\left(\frac{\phi(z_{\alpha})}{1-\alpha}\sigma_h-\mu_h\right).
+\mathrm{VaR}_{\alpha}\approx V\left(z_{\alpha}\sigma_h-\mu_h\right),\qquad
+\mathrm{ES}_{\alpha}\approx V\left(\frac{\phi(z_{\alpha})}{1-\alpha}\sigma_h-\mu_h\right).
 ```
 
 Here $z_{\alpha}=\Phi^{-1}(\alpha)$ and $\phi$ is the standard-normal density; these formulae assume approximately normal linear portfolio returns with loss $L=-VR$. Avoid unqualified square-root-of-time scaling, especially for autocorrelation, options, illiquidity, or regime changes. Distinguish **market risk horizon** from **liquidation and funding horizon**.
@@ -148,7 +148,7 @@ A positive dollar DV01 magnitude is approximately $P D_{\mathrm{mod}}10^{-4}$ fo
 For a correlated spot/futures cross-hedge, with equal price-change units and matched horizon, the minimum-variance statistical hedge ratio is:
 
 ```math
-h^*=\frac{\operatorname{Cov}(\Delta S,\Delta F)}{\operatorname{Var}(\Delta F)}.
+h^*=\frac{\mathrm{Cov}(\Delta S,\Delta F)}{\mathrm{Var}(\Delta F)}.
 ```
 
 **Contract count** must adjust this ratio for exposure amount, futures contract size, FX unit conventions and hedge direction. Minimum variance is not automatically minimum expected cost. For an option portfolio, distinguish delta-neutral from gamma/vega-neutral, and include transaction costs, financing, margin, and rebalance frequency.
