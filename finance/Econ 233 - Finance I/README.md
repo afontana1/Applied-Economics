@@ -2,13 +2,13 @@
 
 ## Asset pricing, portfolio construction, and financial markets
 
-**Purpose.** Learn how to measure financial returns, characterize risk, construct efficient portfolios, understand asset pricing models, assess market efficiency and make defensible investment decisions. This guide is grounded in the supplied UCSC ECON 233 description: risky/intertemporal choice, asset pricing, efficient markets, institutions, derivatives; and the supplied coverage list: CAPM, Markowitz, Sharpe ratio, EAR, return measurement, leverage, diversification and portfolio optimization. The topic sequence, examples and project exercises are **designed for independent study**, not asserted to be actual university assignments. No specific Finance I textbook, lecture notes or problem sets were provided.
+**Purpose.** Learn how to measure financial returns, characterize risk, construct efficient portfolios, understand asset pricing models, assess market efficiency and make defensible investment decisions. This guide is grounded in the supplied UCSC ECON 233 description: risky/intertemporal choice, asset pricing, efficient markets, institutions, derivatives; and the supplied coverage list: CAPM, Markowitz, Sharpe ratio, EAR, return measurement, leverage, diversification and portfolio optimization. The topic sequence, examples and project exercises are **designed for independent study**, not asserted to be actual university assignments. This archive includes a portfolio-construction notebook collection and sample datasets, but the official Finance I syllabus, textbook and notebook-to-learning-outcome crosswalk have not been verified.
 
-[← Return to Graduate Finance](../README.md) · [Corporate Finance](../ECON-235-Corporate-Finance/README.md) · [Financial Engineering](../ECON-236-Financial-Engineering/README.md) · [Risk-management playbook](../risk-management-playbook.md)
+[← Return to Graduate Finance](../README.md) · [Corporate Finance](../Econ%20235%20-%20Corporate%20Finance/README.md) · [Financial Engineering](../Econ%20236%20-%20Financial%20Engineering/README.md) · [Risk-management guide](../risk-management-guide.md)
 
 **Quarter format:** 12 weeks, approximately 10–14 hours/week, with weekly mathematical exercises, computational labs, applied portfolio research and a risk checkpoint. The 12-week teaching plan and advanced allocation methods appear after the original core modules.
 
-**Navigation:** [Jump to the 12-week course schedule](#twelve-week-teaching-and-assessment-plan) · [Shared risk-management playbook](../risk-management-playbook.md) · [Program knowledge map](../README.md#knowledge-map-concept-dependencies)
+**Navigation:** [12-week course schedule](#twelve-week-teaching-and-assessment-plan) · [Risk analysis: portfolio metrics and stress](../risk-analysis-guide.md#2-portfolio-risk-covariance-factors-and-shortfall) · [Risk management: IPS and limits](../risk-management-guide.md#3-define-a-risk-appetite-before-selecting-a-hedge) · [Program knowledge map](../README.md#knowledge-map-concept-dependencies)
 
 ## Outcomes: what mastery looks like
 
@@ -21,7 +21,8 @@ By the end, you should be able to:
 - Derive the intuition and central relationships behind the capital allocation line, market portfolio, CAPM and security market line; articulate their assumptions and limits.
 - Assess portfolio performance using risk-adjusted metrics and benchmark attribution, avoiding misleading comparisons.
 - Interpret weak, semi-strong and strong efficiency as information-set claims, not guarantees of rational or frictionless markets.
-- Prepare a concise investment policy and evidence-based portfolio recommendation, including estimation uncertainty and implementation frictions.
+- Calculate and critique portfolio downside risk (VaR, expected shortfall, drawdown and coherent stress scenarios), with out-of-sample/model validation.
+- Translate measured exposure into an investment policy, risk limits, monitoring triggers and an evidence-based portfolio recommendation, including estimation uncertainty and implementation frictions.
 
 ## Prerequisites and mathematical toolset
 
@@ -64,15 +65,15 @@ flowchart LR
 
 **Core derivations:** For discrete-period cash flows, the present value is
 
-$$
+```math
 PV=\sum_t \frac{CF_t}{(1+i)^t}.
-$$
+```
 
 For intertemporal choice, illustrate the Euler equation in a simplified setting with suitable assumptions:
 
-$$
+```math
 u'(c_t)=\beta(1+r)E_t\!\left[u'(c_{t+1})\right].
-$$
+```
 
 Compare equivalent payment streams and explain why timing and the discount rate matter.
 
@@ -86,30 +87,30 @@ Compare equivalent payment streams and explain why timing and the discount rate 
 
 **Relationships:** For an APR convertible $m$ times per year, the effective annual rate is
 
-$$
+```math
 EAR=\left(1+\frac{APR}{m}\right)^m-1.
-$$
+```
 
 The accumulation factor for continuous rate $r_c$ over $T$ years is
 
-$$
+```math
 A(T)=e^{r_cT}.
-$$
+```
 
 For an asset with ex-dividend prices $P_t$ and a period dividend $D_t$, holding-period and log returns are
 
-$$
+```math
 \begin{aligned}
 R_t &= \frac{P_t-P_{t-1}+D_t}{P_{t-1}},\\
 r_{\log,t} &= \ln(1+R_t).
 \end{aligned}
-$$
+```
 
 Multi-period gross returns compound multiplicatively:
 
-$$
+```math
 1+R_{total}=\prod_{t=1}^{T}(1+R_t).
-$$
+```
 
 The arithmetic mean of periodic returns is not the compounded growth rate.
 
@@ -123,13 +124,13 @@ The arithmetic mean of periodic returns is not the compounded growth rate.
 
 **Relationships:** Expected return, variance, and Arrow–Pratt absolute risk aversion are
 
-$$
+```math
 \begin{aligned}
 E[R] &= \sum_s p_s R_s,\\
 \operatorname{Var}(R) &= E\!\left[(R-E[R])^2\right],\\
 A(W) &= -\frac{u''(W)}{u'(W)}.
 \end{aligned}
-$$
+```
 
 Under small-risk approximations, the risk premium is related to variance and utility curvature; do not present a local approximation as a general equality.
 
@@ -143,19 +144,19 @@ Under small-risk approximations, the risk premium is related to variance and uti
 
 **Relationships:** For portfolio weights $\mathbf w$, expected returns $\boldsymbol\mu$, and covariance matrix $\Sigma$,
 
-$$
+```math
 \begin{aligned}
 E[R_p] &= \mathbf w^\top\boldsymbol\mu,\\
 \sigma_p^2 &= \mathbf w^\top\Sigma\mathbf w,\\
 \mathbf 1^\top\mathbf w &= 1.
 \end{aligned}
-$$
+```
 
 For two assets, with weight $w$ in asset 1 and $1-w$ in asset 2,
 
-$$
+```math
 \sigma_p^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\sigma_1\sigma_2\rho_{12}.
-$$
+```
 
 **Application:** build a two-asset chart varying correlation from $-1$ to $+1$. Then move to 5–10 assets, construct an estimated correlation heat map and compare equal-weight vs concentration-heavy allocations.
 
@@ -167,21 +168,21 @@ $$
 
 **Optimization templates:**
 
-$$
+```math
 \min_{\mathbf w}\; \mathbf w^\top\Sigma\mathbf w\quad\text{s.t.}\quad\mathbf1^\top\mathbf w=1,\;\boldsymbol\mu^\top\mathbf w=\mu_*,
-$$
+```
 
 An alternative mean–variance objective, subject to realistic constraints, is
 
-$$
+```math
 \max_{\mathbf w}\;\boldsymbol\mu^\top\mathbf w-\frac{\lambda}{2}\mathbf w^\top\Sigma\mathbf w.
-$$
+```
 
 For the unrestricted global-minimum-variance portfolio, when $\Sigma$ is invertible,
 
-$$
+```math
 \mathbf w_{GMV}=\frac{\Sigma^{-1}\mathbf 1}{\mathbf 1^\top\Sigma^{-1}\mathbf 1}.
-$$
+```
 
 **Application:** solve with a spreadsheet optimizer and with SciPy/cvxpy. Compare the theoretical frontier to one that includes minimum/maximum positions, transaction costs and no-short-selling constraints. Report sensitivity to small changes in estimated means.
 
@@ -193,15 +194,15 @@ $$
 
 **Relationships:** The Sharpe ratio, using matched time horizons, is
 
-$$
+```math
 \operatorname{Sharpe}=\frac{E[R_p]-r_f}{\sigma_p}.
-$$
+```
 
 The capital allocation line, for positive exposure to a risky portfolio, is
 
-$$
+```math
 E[R_c]=r_f+\frac{\sigma_c}{\sigma_p}\left(E[R_p]-r_f\right).
-$$
+```
 
 Interpret these measures cautiously for non-normal, asymmetric or illiquid return distributions.
 
@@ -215,18 +216,18 @@ Interpret these measures cautiously for non-normal, asymmetric or illiquid retur
 
 **Relationships:** Market beta and CAPM expected return are
 
-$$
+```math
 \begin{aligned}
 \beta_i &= \frac{\operatorname{Cov}(R_i,R_M)}{\operatorname{Var}(R_M)},\\
 E[R_i] &= r_f+\beta_i\left(E[R_M]-r_f\right).
 \end{aligned}
-$$
+```
 
 An estimated alpha (with sample mean returns and an estimated beta) is
 
-$$
+```math
 \alpha_i=\bar R_i-\left[r_f+\hat\beta_i(\bar R_M-r_f)\right].
-$$
+```
 
 Interpret alpha subject to estimation error and the benchmark's assumptions.
 
@@ -248,12 +249,12 @@ Interpret alpha subject to estimation error and the benchmark's assumptions.
 
 **Key relationships:** Information and Treynor ratios are
 
-$$
+```math
 \begin{aligned}
 IR &= \frac{E[R_p-R_b]}{\operatorname{SD}(R_p-R_b)},\\
 \operatorname{Treynor} &= \frac{E[R_p]-r_f}{\beta_p}.
 \end{aligned}
-$$
+```
 
 Treynor's ratio requires economically meaningful beta; information ratios require consistent periods and robust estimates. Both are unstable when their denominators are near zero.
 
@@ -293,20 +294,20 @@ Start with an investable universe, aligned total-return histories, a covariance 
 
 For mean–variance optimization with transaction costs, illustrate an investment policy using a practical constraint set:
 
-$$
+```math
 \begin{aligned}
 \max_{\mathbf w}\quad & \boldsymbol\mu^\top\mathbf w-\frac{\lambda}{2}\mathbf w^\top\Sigma\mathbf w-\eta\lVert\mathbf w-\mathbf w_0\rVert_1\\
 \text{subject to}\quad & \mathbf 1^\top\mathbf w=1,\\
 & 0\leq w_i\leq u_i,\\
 & \lVert\mathbf w-\mathbf w_0\rVert_1\leq \tau.
 \end{aligned}
-$$
+```
 
 Here $\mathbf w_0$ are pre-trade weights, $\eta$ is a linear-turnover penalty, $u_i$ are position limits, and $\tau$ is a turnover budget. An $\ell_1$ penalty is a *proxy* for variable trading costs; it does not model bid–ask impact, taxes or market capacity automatically. For an equal-risk-contribution long-only portfolio with positive risk contributions, the target condition is
 
-$$
+```math
 RC_i=\frac{w_i(\Sigma\mathbf w)_i}{\sqrt{\mathbf w^\top\Sigma\mathbf w}}\approx\frac{\sigma_p}{n}.
-$$
+```
 
 **Study experiment:** estimate $\Sigma$ on a rolling window; compute five allocations; compare realized out-of-sample annualized volatility, excess return, maximum drawdown, turnover, and distance from target weights. Repeat during a correlation spike. If the optimized portfolio's gains disappear after costs or parameter perturbations, report that finding rather than overfit the example.
 
@@ -322,9 +323,9 @@ Add a bridge from the one-factor CAPM toward the quantitative and fundamental ma
 
 An empirical factor model is a *description to be tested*, not an arbitrage identity:
 
-$$
+```math
 R_{i,t}-R_{f,t}=\alpha_i+\boldsymbol\beta_i^\top\mathbf F_t+\varepsilon_{i,t}.
-$$
+```
 
 Estimate alpha with appropriate standard errors, test stability over subperiods, and state clearly whether $\mathbf F_t$ are traded excess-return factors. Compare gross and net alpha after plausible fees and implementation costs. For fundamentals, explain how a valuation thesis differs from evidence of mispricing.
 
@@ -334,17 +335,17 @@ Differentiate **market risk** (rates, equities, spreads, FX), **factor and conce
 
 Useful quantitative measures include ex ante volatility, beta, tracking error, factor exposure, peak-to-trough drawdown, downside deviation, scenario loss, VaR and expected shortfall. Define loss $L=-R_p$ over a fixed horizon and confidence $\alpha$. A conventional positive-loss value-at-risk and upper-tail expected shortfall for a continuous loss distribution are
 
-$$
+```math
 VaR_\alpha(L)=\inf\{\ell:\Pr(L\leq\ell)\geq\alpha\},
-$$
+```
 
-$$
+```math
 ES_\alpha(L)=E[L\mid L\geq VaR_\alpha(L)]\quad\text{(continuous distributions)}.
-$$
+```
 
 For distributions with atoms, use the quantile-integral definition instead of the conditional-tail shortcut. Historical VaR depends on the available sample, and even accurate VaR does not bound worst-case losses. Expected shortfall measures the average severity of the selected tail, not an absolute maximum loss.
 
-**Required stress suite:** an equity crash, a sharp parallel rate increase, an inflation shock with stock/bond correlations turning positive, a liquidity freeze, a widening credit spread, and forced deleveraging. Specify shock magnitudes as *assumptions*, not purported forecasts. Report expected and stressed returns, cash needs, mandate breaches, and what changes the investment decision.
+**Required stress suite:** an equity crash, a sharp parallel rate increase, an inflation shock with stock/bond correlations turning positive, a liquidity freeze, a widening credit spread, and forced deleveraging. Use the [risk-analysis guide](../risk-analysis-guide.md) for distributional and scenario calculations and the [risk-management guide](../risk-management-guide.md) for limits, controls and response decisions. Specify shock magnitudes as *assumptions*, not purported forecasts. Report expected and stressed returns, cash needs, mandate breaches, and what changes the investment decision.
 
 ### Twelve-week teaching and assessment plan
 
@@ -401,6 +402,6 @@ Construct a multi-asset portfolio with at least six instruments or asset-class p
 
 **Verified from user's description:** risky and intertemporal choice, asset pricing, efficient-market hypotheses, financial institutions, derivative securities; Markowitz, CAPM, Sharpe ratio, leverage, diversification, return measures, EAR and optimization. **Suggested preparatory/advanced content:** regression diagnostics, estimation shrinkage, APT/factors, portfolio implementation research and more extensive performance attribution. These support the stated goals but are not claimed to have been covered by ECON 233.
 
-**To complete source mapping when course files arrive:** insert exact lecture names/page references; instructor topic order; assessed derivations; problem-set links; textbook edition and chapters. Until then, work the mastery problems above as authored exercises, not purported university exam questions.
+**To complete source mapping:** cross-reference the included portfolio notebooks and any subsequently supplied course materials to exact lectures, pages, instructor topic order, assessed derivations, problem sets, and verified textbook chapters. Until then, work the mastery problems above as authored exercises, not purported university exam questions.
 
-**Next:** [Use required returns for corporate capital budgeting](../ECON-235-Corporate-Finance/README.md) or [transition from financial assets to derivatives](../ECON-236-Financial-Engineering/README.md).
+**Next:** [Use required returns for corporate capital budgeting](../Econ%20235%20-%20Corporate%20Finance/README.md) or [transition from financial assets to derivatives](../Econ%20236%20-%20Financial%20Engineering/README.md).

@@ -2,7 +2,7 @@
 
 > **A self-study curriculum and navigation guide** built around three UCSC graduate economics courses: **ECON 233 Finance I**, **ECON 235 Corporate Finance**, and **ECON 236 Financial Engineering**.
 >
-> **Scope and provenance.** The courses and representative subjects here come from the supplied UCSC course descriptions and the user's topic inventory. **Hull's _Options, Futures, and Other Derivatives_** is identified as a core ECON 236 reading; additional financial mathematics and interest-rate mathematics books were used but have not been identified by title. No ECON 233/235/236 course slides, assignments, syllabi, or textbook editions have been supplied yet. Accordingly, this is a *proposed learning architecture*, not a claim about specific lecture coverage, order, examination requirements, or textbook page numbers. Items marked **[Extension]** are recommended additions rather than verified course content.
+> **Scope and provenance.** The courses and representative subjects here come from the supplied UCSC course descriptions and the user's topic inventory. **Hull's _Options, Futures, and Other Derivatives_** is identified as a core ECON 236 reading; additional financial mathematics and interest-rate mathematics books were used but have not been identified by title. The supplied finance archive includes ECON 233 portfolio notebooks, ECON 235 lecture notes and spreadsheets, and ECON 236 lecture notes, problem sets, and reading PDFs; these materials have **not yet been systematically crosswalked** to the learning outcomes and weekly plans. Accordingly, this remains a *proposed learning architecture*, not a verified claim about instructor-specific coverage, order, examination requirements, or textbook page numbers. Items marked **[Extension]** are recommended additions rather than verified course content.
 
 ## The purpose of this collection
 
@@ -19,11 +19,13 @@ The unifying principles are **time value of money, opportunity cost, risk and re
 
 | Course | Central question | Primary topics | Course guide |
 |---|---|---|---|
-| **ECON 233 — Finance I** | How are investments and risks evaluated in markets? | Rates and returns, risky/intertemporal choice, financial institutions, diversification, Markowitz, CAPM, efficient markets, asset pricing and introductory derivatives | [Read the Finance I guide](ECON-233-Finance-I/README.md) |
-| **ECON 235 — Corporate Finance** | How should firms invest and finance? | Free cash flow, capital budgeting, valuation, NPV, IRR, WACC, dividends, capital structure, leverage, governance, term structure and duration | [Read the Corporate Finance guide](ECON-235-Corporate-Finance/README.md) |
-| **ECON 236 — Financial Engineering** | How are financial exposures priced, decomposed and hedged? | Interest-rate mathematics, forwards/futures, options, swaps, stochastic processes, Itô's lemma, Black–Scholes–Merton, Greeks, numerical methods, institutional risk management | [Read the Financial Engineering guide](ECON-236-Financial-Engineering/README.md) |
+| **ECON 233 — Finance I** | How are investments and risks evaluated in markets? | Rates and returns, risky/intertemporal choice, financial institutions, diversification, Markowitz, CAPM, efficient markets, asset pricing and introductory derivatives | [Read the Finance I guide](Econ%20233%20-%20Finance%20I/README.md) |
+| **ECON 235 — Corporate Finance** | How should firms invest and finance? | Free cash flow, capital budgeting, valuation, NPV, IRR, WACC, dividends, capital structure, leverage, governance, term structure and duration | [Read the Corporate Finance guide](Econ%20235%20-%20Corporate%20Finance/README.md) |
+| **ECON 236 — Financial Engineering** | How are financial exposures priced, decomposed and hedged? | Interest-rate mathematics, forwards/futures, options, swaps, stochastic processes, Itô's lemma, Black–Scholes–Merton, Greeks, numerical methods, institutional risk management | [Read the Financial Engineering guide](Econ%20236%20-%20Financial%20Engineering/README.md) |
 
-**Course format:** Each guide is now a **12-week graduate quarter**, with weekly outcomes, mathematical exercises, coding/valuation labs, recurring risk-management work, a checkpoint and a final assessed capstone. Sequential self-study is **36 weeks**; concurrent study is possible with the indicated prerequisites. [Use the shared risk-management playbook](risk-management-playbook.md) for definitions, controls and a cross-course case.
+**Course format:** Each guide is now a **12-week graduate quarter**, with weekly outcomes, mathematical exercises, coding/valuation labs, recurring risk-management work, a checkpoint and a final assessed capstone. Sequential self-study is **36 weeks**; concurrent study is possible with the indicated prerequisites. [Use the risk-management guide](risk-management-guide.md) for decisions, limits, controls and governance, and the [risk-analysis guide](risk-analysis-guide.md) for financial metrics, stress tests and model validation.
+
+**Shared references:** [Risk analysis—metrics, stress tests and validation](risk-analysis-guide.md) · [Risk management—hedging decisions, governance and controls](risk-management-guide.md).
 
 **Study order:** Begin with shared prerequisites, complete the foundations and portfolio sections of ECON 233, then choose either Corporate Finance or Financial Engineering. Many learners benefit from **233 → 235 → 236**. Mathematically strong readers may pursue **235 and 236 in parallel** once comfortable with discounting, risk, market instruments, and no-arbitrage reasoning. Not every concept in 235 is a prerequisite for 236.
 
@@ -63,7 +65,7 @@ flowchart TD
   RISK --> DECISION[Integrated investment, funding and risk decision]
 ```
 
-[Open the standalone Mermaid source](knowledge-map.mmd) if your Markdown viewer does not render Mermaid.
+The Mermaid source is embedded in this README; the [cross-course risk guides](#risk-management-is-the-connecting-threadnot-a-final-chapter) connect these concepts to measurement and action.
 
 ## Core cross-course connections
 
@@ -118,7 +120,7 @@ Risk is treated differently in the three courses, while sharing one discipline:
 - **235:** what could impair the firm's value, liquidity, ability to service debt, or strategic survival? Study downside FCFF, cash-flow-at-risk, debt capacity, refinancing, covenant stress, treasury and governance.
 - **236:** which shocks move derivative values and hedge cash flows, and can the institution fund a hedge when it matters? Study Greeks, curve DV01, nonlinear stress repricing, basis, counterparty risk, margin and model limits.
 
-The [shared risk-management playbook](risk-management-playbook.md) contains a taxonomy, common metrics, measurement limits, a unified 12-week risk progression and a cross-course corporate FX/rate case. **Every capstone should include a risk register and a written explanation of residual risk.**
+The [risk-analysis guide](risk-analysis-guide.md) develops common metrics, model limitations, worked FX/rate calculations and a twelve-week quantitative progression. The [risk-management guide](risk-management-guide.md) turns that evidence into a taxonomy, risk appetite and limits, hedging decisions, monitoring controls, a twelve-week governance progression and a companion FX/rate case. **Every capstone should include measured risks, a risk register, a decision or control response, and a written explanation of residual risk.**
 
 ## Common study protocol
 
@@ -145,59 +147,59 @@ Use this evidence of mastery, rather than memorizing formulas, to decide when to
 4. **Scenario and model testing (all):** compare no hedge / forward / option / partial hedge cases for adverse exchange rates, interest-rate changes and demand shocks. Incorporate hedge costs, collateral/margin, liquidity, basis risk and counterparty assumptions.
 5. **Recommendation:** provide a board-style memo: proceed/defer/reject investment; finance using which structure; hedge which exposures; report the range of outcomes, tradeoffs and key missing evidence.
 
-**Minimum deliverables:** a cross-referenced risk register and risk limits (see [playbook](risk-management-playbook.md)); assumptions and units sheet; reproducible cash-flow model; portfolio/risk calculations; at least two independent derivative-pricing checks; scenario table; one-page executive memo. A compelling answer should reconcile the *economic exposure*, *contractual exposure* and *accounting/valuation treatment* rather than mixing them.
+**Minimum deliverables:** a cross-referenced exposure and risk register with approved limits (see [risk-management guide](risk-management-guide.md)); assumptions and units sheet; reproducible cash-flow model; portfolio and [risk-analysis calculations](risk-analysis-guide.md); at least two independent derivative-pricing checks; coherent joint-scenario table; one-page executive memo. A compelling answer should reconcile the *economic exposure*, *contractual exposure* and *accounting/valuation treatment* rather than mixing them.
 
 ## Selected formulas as navigation anchors
 
-These are orientation points; assumptions and derivations appear in the linked course guides. Standalone equations use `$$ ... $$`, while symbols within prose and tables use inline `$ ... $`.
+These are orientation points; assumptions and derivations appear in the linked course guides. Display equations use GitHub-supported fenced `math` blocks to avoid Markdown parsing ambiguity; prose and table notation uses inline `$ ... $`.
 
 **Effective annual return (ECON 233 / 236)**
 
-$$
+```math
 EAR=\left(1+\frac{r_{nom}}m\right)^m-1.
-$$
+```
 
 **Portfolio variance (ECON 233)**
 
-$$
+```math
 \sigma_p^2=\mathbf w^\top\Sigma\mathbf w.
-$$
+```
 
 **CAPM required return (ECON 233 / 235)**
 
-$$
+```math
 E[R_i]=r_f+\beta_i\left(E[R_M]-r_f\right).
-$$
+```
 
 **Net present value (ECON 235)** — cash flows and discount rate must use consistent time periods and risk assumptions:
 
-$$
+```math
 NPV=\sum_{t=0}^{T}\frac{CF_t}{(1+k)^t}.
-$$
+```
 
 **Unlevered free cash flow (ECON 235)** — simplified operating framework:
 
-$$
-FCFF=EBIT(1-T)+D\&A-CapEx-\Delta NWC.
-$$
+```math
+\mathrm{FCFF}=\mathrm{EBIT}(1-T)+\mathrm{D\&A}-\mathrm{CapEx}-\Delta\mathrm{NWC}.
+```
 
 **Equity forward price (ECON 236)** — constant continuous rate/yield and idealized conditions:
 
-$$
+```math
 F_0=S_0e^{(r-q)T}.
-$$
+```
 
 **European Black–Scholes–Merton call (ECON 236)** — simplified model with continuous dividend yield:
 
-$$
+```math
 C=S_0e^{-qT}N(d_1)-Ke^{-rT}N(d_2).
-$$
+```
 
 ## Readings and provenance
 
-- **ECON 233:** user-supplied course description and coverage list (including Markowitz, CAPM, portfolio returns and efficient markets). No core textbook or assigned chapter list supplied.
-- **ECON 235:** user-supplied course description and coverage list (including capital budgeting, dividend policies, cash flows, duration and governance). No core textbook or assigned chapter list supplied.
-- **ECON 236:** user-supplied description; **John C. Hull, _Options, Futures, and Other Derivatives_** is the central named book. Supplementary *financial mathematics* and *interest-rate mathematics* books are acknowledged without assuming specific titles, chapters or editions.
+- **ECON 233:** course description and topic list, with portfolio-analysis notebooks and datasets in the archive; a verified syllabus, specific course textbook and notebook-to-outcome crosswalk are still outstanding.
+- **ECON 235:** course description and topic list, plus lecture-note PDF and financial-modeling spreadsheets in the archive; detailed lecture-page-to-learning-outcome mapping is still outstanding.
+- **ECON 236:** course description and Hull-centered reading strategy; lecture notes, homework and exam materials, and finance-related PDFs are present in the archive. Exact edition, page references, and outcomes-to-assignment mapping remain unverified.
 - **Context from prior curriculum:** ECON 200 graduate microeconomics contributes risky choice, intertemporal choice and optimization. This finance set is **not** a replacement for the separate microeconomics and macroeconomics curriculum guides.
 
 ### Boundary between specified course content and additions
@@ -207,17 +209,17 @@ The guides distinguish **core topics supported by course descriptions** from **p
 ## Files and learning outputs
 
 ```text
-Graduate-Finance/
-  README.md                       # Program guide: 3 x 12-week quarters
-  knowledge-map.mmd              # Editable cross-course Mermaid diagram
-  risk-management-playbook.md    # Shared risk management and model controls
-  ECON-233-Finance-I/README.md   # 12-week markets, portfolios and investments
-  ECON-235-Corporate-Finance/README.md # 12-week finance and enterprise risk
-  ECON-236-Financial-Engineering/README.md # 12-week derivatives and Greeks
+finance/
+  README.md
+  risk-management-guide.md              # Decisions, limits, hedges, governance
+  risk-analysis-guide.md                # Metrics, stress testing and validation
+  Econ 233 - Finance I/README.md        # 12-week markets, portfolios and investments
+  Econ 235 - Corporate Finance/README.md # 12-week corporate valuation and treasury
+  Econ 236 - Financial Engineering/README.md # 12-week derivatives and Greeks
 ```
 
-All displayed standalone mathematics uses `$$ ... $$`; inline mathematical expressions use `$ ... $`. Each course provides detailed weekly deliverables and explicit boundaries between original described coverage and recommended curricular extensions.
+All standalone equations use GitHub-supported fenced `math` blocks; inline mathematical expressions use `$ ... $`. Each course provides detailed weekly deliverables and explicit boundaries between original described coverage and recommended curricular extensions.
 
 ## How to extend this repository later
 
-Place actual materials into each relevant course folder, for example `lectures/`, `homework/`, `exams/`, and `readings/`. Do **not** invent missing page numbers or module-to-chapter mappings. When lecture files arrive, add a **verified crosswalk** connecting every module with its lecture/file, pages, assigned textbook chapters and problem-set questions, and identify sections to omit if they were not part of your curriculum.
+Organize existing and future course materials under the relevant folders, for example `lectures/`, `homework/`, `exams/`, and `readings/`, when useful. Do **not** invent missing page numbers or module-to-chapter mappings. As existing lecture and problem files are reviewed or new material is added, build a **verified crosswalk** connecting every module with its lecture/file, pages, assigned textbook chapters and problem-set questions, and identify sections to omit if they were not part of your curriculum.

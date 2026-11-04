@@ -2,13 +2,13 @@
 
 ## Capital budgeting, corporate valuation, financing, and governance
 
-**Purpose.** Apply financial theory to a firm's investment, financing, payout and governance decisions. The source basis is the supplied UCSC ECON 235 course description (capital budgeting, investment decisions, capital structure, dividends and governance) and the user's inventory (free cash flow, dividend growth, duration/maturity, NPV, operating cash flow, EBITDA, break-even analysis and the yield curve). This is a **source-informed self-study design**; no course slides, assigned chapters, company cases or assessments have been uploaded for ECON 235. Content marked **[Extension]** goes beyond the confirmed topic inventory.
+**Purpose.** Apply financial theory to a firm's investment, financing, payout and governance decisions. The source basis is the supplied UCSC ECON 235 course description (capital budgeting, investment decisions, capital structure, dividends and governance) and the user's inventory (free cash flow, dividend growth, duration/maturity, NPV, operating cash flow, EBITDA, break-even analysis and the yield curve). This is a **source-informed self-study design**; a corporate-finance lecture-note PDF and spreadsheets are included in the archive, but their chapters/cases and actual assessments have not yet been mapped to this proposed curriculum. Content marked **[Extension]** goes beyond the confirmed topic inventory.
 
-[← Graduate Finance](../README.md) · [Finance I](../ECON-233-Finance-I/README.md) · [Financial Engineering](../ECON-236-Financial-Engineering/README.md) · [Risk-management playbook](../risk-management-playbook.md) · [Risk-management playbook](../risk-management-playbook.md)
+[← Graduate Finance](../README.md) · [Finance I](../Econ%20233%20-%20Finance%20I/README.md) · [Financial Engineering](../Econ%20236%20-%20Financial%20Engineering/README.md) · [Risk-management guide](../risk-management-guide.md) · [Risk-analysis guide](../risk-analysis-guide.md)
 
 **Quarter format:** 12 weeks, approximately 10–14 hours/week, with cash-flow modeling, investment cases, treasury and enterprise-risk labs, and a final investment committee defense. The complete week-by-week plan follows the core modules.
 
-**Navigation:** [Jump to the 12-week course schedule](#twelve-week-teaching-and-assessment-plan) · [Shared risk-management playbook](../risk-management-playbook.md) · [Program knowledge map](../README.md#knowledge-map-concept-dependencies)
+**Navigation:** [12-week course schedule](#twelve-week-teaching-and-assessment-plan) · [Risk analysis: FCFF and cash flow](../risk-analysis-guide.md#4-financial-statement-valuation-and-corporate-cash-flow-risk) · [Risk management: treasury and controls](../risk-management-guide.md) · [Program knowledge map](../README.md#knowledge-map-concept-dependencies)
 
 ## Learning outcomes
 
@@ -22,11 +22,12 @@ Upon completion, you should be able to:
 - Explain how capital structure, financial distress, tax shields and agency incentives affect financing choices.
 - Evaluate dividends and share repurchases without confusing accounting earnings with available cash.
 - Interpret yield-curve changes, maturity, bond duration, convexity and exposure to changing interest rates.
-- Produce an investment committee memorandum that reports assumptions, scenarios, stakeholder impacts and decision rules.
+- Analyze downside FCFF, CFaR, liquidity runway, refinancing and debt-service/covenant stress using coherent joint scenarios.
+- Evaluate natural and derivative hedge alternatives, funding and residual risks, and produce an investment committee memorandum reporting assumptions, risk limits, stakeholder impacts and decision rules.
 
 ## Prerequisite bridges from Finance I
 
-Review time value of money, effective vs nominal rates, risk premia, CAPM, beta, diversification, opportunity cost, market prices and financial instrument basics in [ECON 233](../ECON-233-Finance-I/README.md). Add basic financial statement literacy: balance sheets, income statements, cash flow statements, accruals vs cash, depreciation, tax effects, debt schedules and working capital. An engineering or OR reader should not skip the accounting bridge: a precisely optimized model built on inconsistent accounting definitions is unreliable.
+Review time value of money, effective vs nominal rates, risk premia, CAPM, beta, diversification, opportunity cost, market prices and financial instrument basics in [ECON 233](../Econ%20233%20-%20Finance%20I/README.md). Add basic financial statement literacy: balance sheets, income statements, cash flow statements, accruals vs cash, depreciation, tax effects, debt schedules and working capital. An engineering or OR reader should not skip the accounting bridge: a precisely optimized model built on inconsistent accounting definitions is unreliable.
 
 ### Notation, cash flow and valuation consistency
 
@@ -34,19 +35,19 @@ Review time value of money, effective vs nominal rates, risk premia, CAPM, beta,
 - $EBITDA$: earnings before interest, taxes, depreciation and amortization. **EBITDA is not cash flow**: it excludes CapEx, working capital, taxes and other cash needs.
 - **Net operating profit after tax** under a simplified marginal tax rate $T$:
 
-  $$
+  ```math
   NOPAT=EBIT(1-T).
-  $$
+  ```
 - **Free cash flow to the firm** in the simplified unlevered operating framework (adjust non-operating items as required):
 
-  $$
-  FCFF=EBIT(1-T)+D\&A-CapEx-\Delta NWC.
-  $$
+  ```math
+  \mathrm{FCFF}=\mathrm{EBIT}(1-T)+\mathrm{D\&A}-\mathrm{CapEx}-\Delta\mathrm{NWC}.
+  ```
 - **Free cash flow to equity** under consistent definitions (not interchangeable with FCFF):
 
-  $$
-  FCFE=NetIncome+D\&A-CapEx-\Delta NWC+NetBorrowing.
-  $$
+  ```math
+  \mathrm{FCFE}=\mathrm{NetIncome}+\mathrm{D\&A}-\mathrm{CapEx}-\Delta\mathrm{NWC}+\mathrm{NetBorrowing}.
+  ```
 - **Enterprise value (EV)** reflects value of operations to capital providers; **equity value** is the residual after debt and other claims plus applicable non-operating assets and adjustments. Do not conflate EV and market capitalization.
 - Match **nominal cash flows with nominal discount rates**, **real with real**, and cash-flow currency with discount-rate currency.
 
@@ -88,15 +89,15 @@ flowchart LR
 
 **Relationships:** For fixed coupon payments $C_t$ and face value $F$, with a yield $y$ matched to the payment frequency,
 
-$$
+```math
 P=\sum_{t=1}^{T}\frac{C_t}{(1+y)^t}+\frac{F}{(1+y)^T}.
-$$
+```
 
 With a term structure of cash-flow-specific zero-coupon discount factors $D(0,t)$,
 
-$$
+```math
 P=\sum_t CF_t D(0,t).
-$$
+```
 
 Specify the appropriate day-count and cash-flow timing conventions.
 
@@ -110,15 +111,15 @@ Specify the appropriate day-count and cash-flow timing conventions.
 
 **Relationships:** In a steady-state perpetuity with $WACC>g$ and consistent assumptions, terminal value is
 
-$$
+```math
 TV_T=\frac{FCFF_{T+1}}{WACC-g}.
-$$
+```
 
 With an explicit $T$-period forecast in the usual end-of-period discrete-time setup,
 
-$$
+```math
 EV_0=\sum_{t=1}^{T}\frac{FCFF_t}{(1+WACC)^t}+\frac{TV_T}{(1+WACC)^T}.
-$$
+```
 
 **Application:** create a five-year operating model, with a working-capital schedule and explicit maintenance/growth CapEx. Reconcile implied long-run growth to reinvestment, capacity and the economy's constraints; compare terminal growth and exit multiple methods **[Extension]**.
 
@@ -130,9 +131,9 @@ $$
 
 **Key rule:** For cash flows $CF_t$ and an appropriate per-period discount rate $k$,
 
-$$
+```math
 NPV=\sum_{t=0}^{T}\frac{CF_t}{(1+k)^t}.
-$$
+```
 
 The initial cash flow $CF_0$ is often negative. Under the model's assumptions, accept independent positive-NPV projects; for mutually exclusive projects, compare NPVs while accounting for differing scale and timing.
 
@@ -146,15 +147,15 @@ The initial cash flow $CF_0$ is often negative. Under the model's assumptions, a
 
 **Relationships:** For price $p$, variable unit cost $v$, and fixed operating cost $F$, with $p-v>0$,
 
-$$
+```math
 Q_{BE}=\frac{F}{p-v}.
-$$
+```
 
 In a simple cost–volume–profit setting, the degree of operating leverage (away from break-even) is
 
-$$
+```math
 DOL=\frac{Q(p-v)}{Q(p-v)-F}.
-$$
+```
 
 Operating leverage is a business-cost property; financial leverage relates to debt and the claims structure.
 
@@ -168,15 +169,15 @@ Operating leverage is a business-cost property; financial leverage relates to de
 
 **Relationships:** CAPM provides an estimate of the cost of equity within its assumptions:
 
-$$
+```math
 r_E=r_f+\beta_E\left(E[R_M]-r_f\right).
-$$
+```
 
 For a basic debt/equity capital structure with market-value weights, a usable interest tax shield and tax rate $T$,
 
-$$
+```math
 WACC=\frac{E}{D+E}r_E+\frac{D}{D+E}r_D(1-T).
-$$
+```
 
 Financing policy, project risk and tax treatment may require adjustments.
 
@@ -200,9 +201,9 @@ Financing policy, project risk and tax treatment may require adjustments.
 
 **Relationship:** For a sustainable constant-growth dividend stream with $r_E>g$,
 
-$$
+```math
 P_0=\frac{D_1}{r_E-g}.
-$$
+```
 
 Growth does not create value automatically: financing, reinvestment and returns on incremental capital matter.
 
@@ -224,15 +225,15 @@ Growth does not create value automatically: financing, reinvestment and returns 
 
 **Approximations:** For duration $D_{mod}$, convexity $C$ and an appropriately quoted yield change $\Delta y$,
 
-$$
+```math
 \frac{\Delta P}{P}\approx-D_{mod}\Delta y+\frac12 C(\Delta y)^2.
-$$
+```
 
 For a one-basis-point parallel move, an approximate value change in price-currency units is
 
-$$
+```math
 DV01\approx P\,D_{mod}\times10^{-4}.
-$$
+```
 
 Duration and convexity must be defined under the same yield convention; both are local approximations.
 
@@ -258,13 +259,13 @@ A strong valuation begins with reconciled statements, not a multiple. Analyze re
 
 Compare ROIC with the marginal cost of capital and examine invested-capital efficiency:
 
-$$
+```math
 ROIC=\frac{NOPAT}{\text{Average invested capital}},
-$$
+```
 
-$$
+```math
 EVA\approx NOPAT-WACC\times\text{Capital invested at beginning of period}.
-$$
+```
 
 Economic value added (EVA) is a period performance measure under these definitions, not a replacement for forecasting all future cash flows; accounting adjustments and the capital base matter. Evaluate growth as reinvestment *and* returns on new capital, rather than assuming that high revenue growth implies high shareholder value.
 
@@ -274,9 +275,9 @@ Economic value added (EVA) is a period performance measure under these definitio
 
 NPV is the primary valuation benchmark for incremental after-tax cash flows, but project decisions may be exposed to correlated price, volume, FX, commodity and financing shocks. Add scenario-weighted decisions, simulation, real options and staged commitments:
 
-$$
+```math
 E[NPV]=\sum_{s=1}^{S}p_s\,NPV_s,\qquad \sum_{s=1}^{S}p_s=1.
-$$
+```
 
 **Important:** discounting scenario cash flows at a risk-adjusted rate and changing their probabilities to risk-neutral probabilities are not interchangeable operations; document the valuation framework. An expected NPV alone may not adequately describe default, liquidity or downside constraints.
 
@@ -284,9 +285,9 @@ $$
 
 A project hurdle rate should reflect **project business risk and the financing policy**, not simply the firm's current borrowing yield. Under a simplified APV approach, partition operating and financing value instead of mechanically changing the WACC without reconciliation:
 
-$$
+```math
 APV=NPV_{\text{unlevered}}+PV(\text{financing side effects}).
-$$
+```
 
 Financing side effects may include tax shields, issuance costs, expected distress costs and subsidies; avoid double-counting them in operating FCF and the discount rate.
 
@@ -296,13 +297,13 @@ Build a lender-style view as well as an equity valuation. Distinguish cash-flow 
 
 For example, a simplified interest coverage and debt-service coverage ratio can be written as
 
-$$
+```math
 ICR=\frac{EBIT}{\text{Cash interest expense}},
-$$
+```
 
-$$
+```math
 DSCR=\frac{\text{Cash available for debt service}}{\text{Scheduled interest + principal}}.
-$$
+```
 
 **Risk questions:** Can the firm survive a 20% revenue shortfall? What if refinancing spreads increase while earnings decline? Does a rate hedge reduce cash risk, or move it to collateral/margin calls? How much covenant headroom is required? How do supply-chain obligations and operating leases affect economic leverage? Do not treat one year's EBITDA as a sufficient measure of debt capacity.
 
@@ -324,11 +325,13 @@ Risk management in corporate finance is about the **value and continuity of the 
 
 **Cash-flow-at-risk (CFaR):** a quantile of the distribution of the firm's operating cash flow over a specified horizon; do not call this the same thing as a trading portfolio's VaR. If $C$ is a random operating cash-flow measure and the concern is low cash generation, a lower-tail cash threshold may be summarized as
 
-$$
+```math
 CFaR_{\alpha}=E[C]-Q_{1-\alpha}(C),
-$$
+```
 
 where $Q_{1-\alpha}(C)$ is the lower quantile. State whether the goal is a level shortfall relative to expected cash flow, budget or debt service. CFaR depends heavily on modeled price/volume/cost joint distributions and cannot replace explicit liquidity stress scenarios.
+
+Use the [risk-analysis guide](../risk-analysis-guide.md) for CFaR, cash-flow waterfalls, credit and rate shocks; translate findings into the ownership, control and approvals in the [risk-management guide](../risk-management-guide.md).
 
 **Hedging decision framework:** identify risk and natural offsets → select target risk budget → evaluate derivatives, insurance and operational alternatives → model carry, premiums and collateral → approve authority limits → test hedged/unhedged scenarios → monitor economic and accounting outcomes. Derivative usage may reduce earnings volatility without reducing economic risk—or reduce risk while producing accounting volatility. Distinguish economic from hedge-accounting results without assuming a particular jurisdiction's accounting rules.
 
@@ -354,7 +357,7 @@ Add an extended analysis of payouts, repurchases, dilution, employee equity opti
 | **8** | Dividend and FCFE valuation, payout, repurchases, governance and agency conflicts. | Multi-stage DDM vs FCFF valuation and dividend/buyback scenario. | Payout sustainability under stress. |
 | **9** | Advanced capital budgeting: decision trees, Monte Carlo, capital rationing, real options. | Simulate coherent price/volume/cost scenarios and value a delay/expand option. | Probability of negative NPV; cash-flow-at-risk model. |
 | **10** | Treasury: FX/rates/commodities, natural hedges, insurance, contract alternatives, hedge accounting concepts. | Build an exposure register and compare forward, option and swap-linked policies. | Unhedged/hedged cash flow and collateral-liquidity report. |
-| **11** | Enterprise risk management, acquisition/restructuring analysis, governance and investment committees. | Evaluate synergy NPV and acquisition financing; test combined recession/FX/rate shocks. | Board-level ERM and contingency playbook. |
+| **11** | Enterprise risk management, acquisition/restructuring analysis, governance and investment committees. | Evaluate synergy NPV and acquisition financing; test combined recession/FX/rate shocks. | Board-level ERM and contingency response plan. |
 | **12** | Synthesis: investment, valuation, capital structure, payout, and risk. | Submit and defend a five-year integrated model and decision recommendation. | Auditable investment-committee memo plus crisis funding response. |
 
 **Week-6 threshold:** cash-flow definitions, debt schedules and WACC/APV methodology must reconcile. **Week-12 threshold:** a positive NPV is not sufficient; demonstrate that the strategy is financeable under defined adverse cases and that management knows which risks are accepted or transferred.
@@ -398,4 +401,4 @@ Evaluate a proposed expansion at a fictional or public company. Build five years
 
 **Specified:** ECON 235 description and the listed applied topics: free cash flow, dividend models, duration, maturity, NPV, operating cash flow, EBITDA, break-even analysis, the yield curve, capital structure, capital budgeting, payout and governance. **Proposed but not specifically documented by lecture files:** APV, modified IRR, advanced valuation multiples, expanded pecking-order material, real options and quantitative hedge case designs. No claimed lecture pagination or textbook assignments appear here because the necessary materials have not been supplied.
 
-**Next reading:** [ECON 236 Financial Engineering](../ECON-236-Financial-Engineering/README.md) develops the contracts that can hedge the interest-rate, FX, commodity and equity risks identified here.
+**Next reading:** [ECON 236 Financial Engineering](../Econ%20236%20-%20Financial%20Engineering/README.md) develops the contracts that can hedge the interest-rate, FX, commodity and equity risks identified here.

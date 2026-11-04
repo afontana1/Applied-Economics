@@ -4,13 +4,13 @@
 
 **Purpose.** Develop the mathematics and economic reasoning needed to describe contingent claims, price them by no-arbitrage or consistent models, and use them to manage financial risks at corporations, banks and other institutions.
 
-**Reading anchor:** John C. Hull, *Options, Futures, and Other Derivatives*, is the named core textbook. The user also studied **financial mathematics** and **interest-rate mathematics** texts (titles and editions not provided). This guide deliberately puts those subjects **at the beginning** and revisits them throughout the pricing and risk-management modules. Its coverage follows the supplied UCSC ECON 236 course description—interest rate, FX, commodity and equity risk; futures, forwards, options, swaps, structured notes and asset-backed securities; pricing/payoffs and corporate cases—plus explicitly named topics including Black–Scholes, Itô's lemma and stochastic processes. **No finance lecture notes, assignments, or exact book chapters were provided.** Therefore this is an advanced *proposed self-study sequence*, not a verified reconstruction of an individual course syllabus. Material marked **[Extension]** goes beyond what the brief course description confirms.
+**Reading anchor:** John C. Hull, *Options, Futures, and Other Derivatives*, is the named core textbook. The user also studied **financial mathematics** and **interest-rate mathematics** texts (titles and editions not provided). This guide deliberately puts those subjects **at the beginning** and revisits them throughout the pricing and risk-management modules. Its coverage follows the supplied UCSC ECON 236 course description—interest rate, FX, commodity and equity risk; futures, forwards, options, swaps, structured notes and asset-backed securities; pricing/payoffs and corporate cases—plus explicitly named topics including Black–Scholes, Itô's lemma and stochastic processes. **The archive includes ECON 236 lecture notes, homework/problem sets, and reading PDFs, but these have not yet been systematically matched to this guide or a specific textbook edition.** Therefore this remains an advanced *proposed self-study sequence*, not a verified reconstruction of the instructor's syllabus. Material marked **[Extension]** goes beyond what the brief course description confirms.
 
-[← Graduate Finance](../README.md) · [Finance I](../ECON-233-Finance-I/README.md) · [Corporate Finance](../ECON-235-Corporate-Finance/README.md) · [Risk-management playbook](../risk-management-playbook.md)
+[← Graduate Finance](../README.md) · [Finance I](../Econ%20233%20-%20Finance%20I/README.md) · [Corporate Finance](../Econ%20235%20-%20Corporate%20Finance/README.md) · [Risk-management guide](../risk-management-guide.md)
 
 **Quarter format:** 12 weeks, approximately 12–16 hours/week. Hull remains the core derivatives reference, with financial mathematics and interest-rate mathematics used throughout. Greek-based hedging, volatility surfaces, model validation, rates exposure and institutional risk are substantial assessed topics.
 
-**Navigation:** [Jump to the 12-week course schedule](#full-twelve-week-financial-engineering-plan) · [Shared risk-management playbook](../risk-management-playbook.md) · [Program knowledge map](../README.md#knowledge-map-concept-dependencies)
+**Navigation:** [12-week course schedule](#full-twelve-week-financial-engineering-plan) · [Risk analysis: Greeks, curves and full stress](../risk-analysis-guide.md#5-derivative-sensitivity-and-curve-risk-analysis) · [Risk management: hedges and controls](../risk-management-guide.md) · [Program knowledge map](../README.md#knowledge-map-concept-dependencies)
 
 ## The intellectual spine
 
@@ -22,6 +22,7 @@ Financial engineering is not a list of derivative formulas. The central progress
 4. **Measure sensitivities:** quantify changes in value with spot, volatility, time, rates, curves and credit parameters.
 5. **Construct hedges:** offset exposures under cost, margin, liquidity, basis and counterparty constraints.
 6. **Challenge the model:** test hedging effectiveness, scenario losses, path dependence, tail risks and model breakdowns.
+7. **Translate analysis into control:** document risk limits, funding and collateral constraints, counterparty exposure, approval authority and residual risk.
 
 ### Dependency map
 
@@ -77,27 +78,27 @@ Use $t$ for valuation time, $T$ for maturity, $S_t$ for the underlying spot pric
 
 **Key formulas:** For nominal annual rate $j$ convertible $m$ times,
 
-$$
+```math
 EAR=\left(1+\frac jm\right)^m-1.
-$$
+```
 
 For constant continuously compounded rate $r$ over year fraction $T$,
 
-$$
+```math
 D(0,T)=e^{-rT}.
-$$
+```
 
 Discount dated deterministic cash flows using consistent discount factors:
 
-$$
+```math
 PV=\sum_i CF_{t_i}D(0,t_i).
-$$
+```
 
 For $n$ end-of-period level payments $A$ at effective per-period rate $i\ne0$,
 
-$$
+```math
 PV=A\frac{1-(1+i)^{-n}}{i}.
-$$
+```
 
 **Financial mathematics practice:** create a cash-flow engine that supports payment schedules, different effective/nominal quote conventions, present/future values, amortization and sensitivity to payment timing. Check a zero-rate limiting case and a cash-flow replication case.
 
@@ -111,15 +112,15 @@ $$
 
 **Relationships:** For continuously compounded rates, the forward rate between $T_1$ and $T_2$ is
 
-$$
+```math
 f(T_1,T_2)=-\frac{\ln[D(0,T_2)/D(0,T_1)]}{T_2-T_1}.
-$$
+```
 
 Equivalently, in the same convention,
 
-$$
+```math
 D(0,T_2)=D(0,T_1)e^{-f(T_1,T_2)(T_2-T_1)}.
-$$
+```
 
 **Application:** bootstrap discount factors from a hypothetical set of deposit, zero and par swap quotes under clearly stated conventions, then price a nonstandard coupon bond. Compare using a flat yield with cash-flow-specific discount factors.
 
@@ -141,15 +142,15 @@ $$
 
 **Idealized benchmarks:** For a stock with known continuous yield $q$ and constant financing rate $r$,
 
-$$
+```math
 F_0=S_0e^{(r-q)T}.
-$$
+```
 
 For currency with analogous domestic and foreign continuously compounded rates, if spot $S_0$ is quoted as **domestic currency per unit of foreign currency**,
 
-$$
+```math
 F_0=S_0e^{(r_d-r_f)T}.
-$$
+```
 
 Commodity forward pricing additionally requires storage, income and convenience-yield assumptions and may not reduce to this simple formula.
 
@@ -173,15 +174,15 @@ Commodity forward pricing additionally requires storage, income and convenience-
 
 **Benchmark approximations:** With duration $D_{mod}$ and convexity $C$,
 
-$$
+```math
 \frac{\Delta P}{P}\approx-D_{mod}\Delta y+\frac12 C(\Delta y)^2.
-$$
+```
 
 For a one-basis-point yield move and consistent price units,
 
-$$
+```math
 DV01\approx P\,D_{mod}\times10^{-4}.
-$$
+```
 
 For multi-curve exposures, key-rate/repricing calculations are more informative than assuming a uniform parallel yield shift.
 
@@ -197,19 +198,19 @@ For multi-curve exposures, key-rate/repricing calculations are more informative 
 
 **Core payoffs:** At maturity, a European call and a European put pay, respectively,
 
-$$
+```math
 \begin{aligned}
 \text{Call payoff}&=(S_T-K)^+,\\
 \text{Put payoff}&=(K-S_T)^+,\\
 x^+&=\max(x,0).
 \end{aligned}
-$$
+```
 
 Under a known continuous yield $q$, European put–call parity in the idealized model is
 
-$$
+```math
 C-P=S_0e^{-qT}-Ke^{-rT}.
-$$
+```
 
 **Application:** graph payoffs and net profits for long stock, protective put, collar and short call. Include the option premium and financing explicitly; avoid mistaking a low premium for a free hedge.
 
@@ -221,15 +222,15 @@ $$
 
 **One-step benchmark:** In a one-step tree, the underlying moves from $S$ to $Su$ or $Sd$ over $\Delta t$. When $d<e^{r\Delta t}<u$, the risk-neutral pricing weight is
 
-$$
+```math
 p^{\ast}=\frac{e^{r\Delta t}-d}{u-d}.
-$$
+```
 
 The corresponding contingent payoff has price, under the usual complete frictionless model assumptions,
 
-$$
+```math
 V_0=e^{-r\Delta t}\left[p^{\ast}V_u+(1-p^{\ast})V_d\right]
-$$
+```
 
 **The risk-neutral weight $p^{\ast}$ is not necessarily the physical probability.**
 
@@ -245,21 +246,21 @@ $$
 
 **Canonical process:** Under geometric Brownian motion,
 
-$$
+```math
 dS_t=\mu S_t\,dt+\sigma S_t\,dW_t.
-$$
+```
 
 For constant $\mu,\sigma$ and $W_0=0$, this implies
 
-$$
+```math
 S_T=S_0\exp\!\left[\left(\mu-\frac12\sigma^2\right)T+\sigma W_T\right].
-$$
+```
 
 **Itô's lemma (one factor):** for smooth $f(t,S_t)$,
 
-$$
+```math
 df=\left(f_t+\mu S f_S+\tfrac12\sigma^2 S^2 f_{SS}\right)dt+\sigma S f_S dW_t.
-$$
+```
 
 The second-derivative term arises from Brownian quadratic variation, so ordinary chain rules are insufficient.
 
@@ -273,17 +274,17 @@ The second-derivative term arises from Brownian quadratic variation, so ordinary
 
 **Core derivation:** Apply Itô's lemma to option value $V(t,S)$. Under continuous trading, frictionless financing, a stock with continuous yield $q$, constant $r,\sigma$, and dynamic hedging assumptions, eliminating the instantaneous Brownian shock gives
 
-$$
+```math
 V_t+\tfrac12\sigma^2S^2V_{SS}+(r-q)SV_S-rV=0.
-$$
+```
 
 For a European call,
 
-$$
+```math
 C=S_0e^{-qT}N(d_1)-Ke^{-rT}N(d_2),\qquad
  d_1=\frac{\ln(S_0/K)+(r-q+\sigma^2/2)T}{\sigma\sqrt T},\quad
  d_2=d_1-\sigma\sqrt T.
-$$
+```
 
 **Application:** code BSM call and put prices; test put–call parity, zero-volatility intuition (with care around limiting cases), bounds, sensitivity signs and convergence against a binomial tree. Provide both a mathematical derivation and an economic explanation of why the expected stock return $\mu$ disappears from the idealized replication price.
 
@@ -295,21 +296,21 @@ $$
 
 **Illustration:** For a Black–Scholes–Merton European call with continuous yield,
 
-$$
+```math
 \Delta=e^{-qT}N(d_1).
-$$
+```
 
 A first-order sensitivity approximation is
 
-$$
+```math
 dV\approx\Delta\,dS+\mathrm{Vega}\,d\sigma+\rho\,dr+\Theta\,dt.
-$$
+```
 
 For larger changes, second-order terms, including
 
-$$
+```math
 \frac12\Gamma(dS)^2,
-$$
+```
 
 matter. Interpret $dt$ and each Greek consistently with the pricing clock and quote conventions.
 
@@ -367,9 +368,9 @@ This module develops the supplementary interest-rate mathematics into an advance
 
 **Example process:** The Vasicek short rate satisfies
 
-$$
+```math
 dr_t=a(b-r_t)\,dt+\sigma_r\,dW_t.
-$$
+```
 
 It illustrates mean reversion but permits negative rates. CIR variants have state-dependent volatility and different boundary behavior. Calibrate and assess any chosen process for the instrument and market being modeled.
 
@@ -387,44 +388,44 @@ The underlying course already teaches options, Itô calculus and Black–Scholes
 
 For a European call and put with a continuous yield $q$,
 
-$$
+```math
 \begin{aligned}
 d_1&=\frac{\ln(S/K)+(r-q+\sigma^2/2)\tau}{\sigma\sqrt\tau},\\
 d_2&=d_1-\sigma\sqrt\tau,\\
 C&=Se^{-q\tau}N(d_1)-Ke^{-r\tau}N(d_2),\\
 P&=Ke^{-r\tau}N(-d_2)-Se^{-q\tau}N(-d_1).
 \end{aligned}
-$$
+```
 
 **Delta ($\Delta$)** measures a local option-price change per unit change in the underlying price, with other model inputs fixed:
 
-$$
+```math
 \Delta_C=e^{-q\tau}N(d_1),\qquad \Delta_P=e^{-q\tau}\bigl[N(d_1)-1\bigr].
-$$
+```
 
 **Gamma ($\Gamma$)** measures the rate of change of delta with respect to spot, and is the same for the benchmark call and put with identical $S,K,\tau$:
 
-$$
+```math
 \Gamma=\frac{e^{-q\tau}\phi(d_1)}{S\sigma\sqrt\tau}.
-$$
+```
 
 **Vega ($\nu$)** is the price derivative with respect to volatility (volatility measured as a decimal); it is the same for benchmark call and put:
 
-$$
+```math
 \nu=Se^{-q\tau}\phi(d_1)\sqrt\tau.
-$$
+```
 
 **Theta ($\Theta$)** here means the derivative with respect to calendar time $t$ *holding maturity $T$ fixed*, not the derivative with respect to time-to-maturity $\tau$. For the benchmark call,
 
-$$
+```math
 \Theta_C=-\frac{Se^{-q\tau}\phi(d_1)\sigma}{2\sqrt\tau}-rKe^{-r\tau}N(d_2)+qSe^{-q\tau}N(d_1).
-$$
+```
 
 **Rho ($\rho$)** is the derivative with respect to the continuously compounded risk-free rate $r$, holding $q$ fixed:
 
-$$
+```math
 \rho_C=K\tau e^{-r\tau}N(d_2),\qquad\rho_P=-K\tau e^{-r\tau}N(-d_2).
-$$
+```
 
 **Put theta:** derive from put-call parity rather than memorizing blindly; explicitly identify whether the model has dividends. Distinguish **vanna** ($\partial^2V/\partial S\partial\sigma$), **volga/vomma** ($\partial^2V/\partial\sigma^2$), **charm** (delta's time sensitivity), **speed** (gamma's spot sensitivity), and **color** (gamma's time sensitivity) as *higher-order extension concepts*. Use finite differences and automated differentiation as checks where appropriate.
 
@@ -434,17 +435,17 @@ $$
 
 For a sufficiently small joint shock, with no omitted cross terms at the approximation order chosen,
 
-$$
+```math
 \Delta V\approx \Delta\,\Delta S+\frac12\Gamma(\Delta S)^2+\nu\,\Delta\sigma+\Theta\,\Delta t+\rho\,\Delta r.
-$$
+```
 
 Record the units and sign of every shock. In the risk report, compute this approximation **and** fully reprice all contracts under each shock. The discrepancy identifies higher-order, nonlinear, basis, and model effects. A delta-only hedge offsets the linear spot term; it does not eliminate tail losses or nonlinear risk.
 
 For hedging $m$ portfolio sensitivities with $n$ hedge instruments, build the hedge matrix of per-unit sensitivities $G\in\mathbb R^{m\times n}$ and target neutralization
 
-$$
+```math
 G\mathbf h=-\mathbf g_{\text{portfolio}}.
-$$
+```
 
 If the system is overdetermined, cannot be solved under position bounds, or contains nearly collinear hedges, use a **constrained weighted least-squares risk minimization** and document residual exposures, hedge cost, bid–ask spread, position limits, and maturity mismatch. A textbook delta–gamma hedge may require a second option because buying underlying stock adjusts delta but not gamma; a delta–gamma–vega hedge may require multiple options with genuinely independent sensitivity profiles.
 
@@ -460,9 +461,9 @@ Build on financial mathematics, interest-rate conventions and Hull's fixed-incom
 
 With a bond price $P(\mathbf z)$ expressed as a function of curve-node zero rates $z_k$, define a signed finite-difference key-rate exposure using a one-basis-point bump $h=10^{-4}$:
 
-$$
+```math
 KRDV01_k\approx-\frac{P(\mathbf z+h\mathbf e_k)-P(\mathbf z-h\mathbf e_k)}{2}.
-$$
+```
 
 Here this expression measures the approximate **positive price loss** for a one-basis-point upward move when the instrument has ordinary positive duration; be explicit about the bump and interpolation scheme. Alternative industry sign conventions must be reconciled. Sum of key-rate exposures approximates parallel DV01 for small moves if curve construction is compatible; convexity and cross terms matter for large changes.
 
@@ -472,9 +473,9 @@ Here this expression measures the approximate **positive price loss** for a one-
 
 Distinguish a perfect maturity-aligned forward hedge from a cross-hedge using correlated futures prices. If the spot-exposure price change is $\Delta S$ and the futures price change is $\Delta F$ over a matched hedging horizon, then the minimum-variance **price-change** hedge ratio for similarly scaled units is
 
-$$
+```math
 h^{\ast}=\frac{\mathrm{Cov}(\Delta S,\Delta F)}{\mathrm{Var}(\Delta F)}=\rho_{SF}\frac{\sigma_{\Delta S}}{\sigma_{\Delta F}}.
-$$
+```
 
 Translate the ratio into a number of contracts **after** matching contract size, exposure size, direction and units. Check that spot and futures price movements are defined in the same units, and do not confuse the hedge's statistical minimum variance with lowest expected procurement cost or best worst-case result. Hedge horizon, index basis and volume uncertainty can dominate the residual risk.
 
@@ -482,15 +483,17 @@ For an FX purchase, compare a forward, option and zero-cost collar while explici
 
 ### Risk methodology, model governance and institutional controls
 
+Use the [risk-analysis guide](../risk-analysis-guide.md) to measure price and curve sensitivities, tail/scenario outcomes and model error. Use the [risk-management guide](../risk-management-guide.md) to document hedge selection, counterparty controls, funding limits, monitoring and escalation.
+
 Develop an instrument-to-risk-factor exposure cube across spot, curve nodes, implied-volatility nodes, credit spreads, issuer/counterparty, horizon and currency. For each hedge distinguish **market-value protection**, **cash-flow protection**, **earnings protection**, and **funding liquidity**. Risk models are useful only if the decision-maker understands their blind spots.
 
 Run a full stress suite: equity gap, simultaneous spot-volatility shock, interest-rate curve twist, commodity squeeze, FX devaluation, credit-spread widening, counterparty deterioration, funding withdrawal and increase in margin requirements. Compute **full revaluation** stressed P&L, expected shortfall (with documented data/model), hedge turnover, daily/peak collateral, and residual basis risk. Add an independent reconciliation of front-office position marks with risk and accounting systems as a model governance check.
 
 For credit and securitization, survey probability of default, exposure at default, loss given default, netting/collateral, wrong-way risk, ABS cash-flow waterfalls and embedded prepayment options. A simple expected credit loss approximation under a clearly defined horizon is
 
-$$
+```math
 EL\approx PD\times LGD\times EAD.
-$$
+```
 
 It is *not* an option-pricing formula and does not replace state-dependent discounting, default timing or dependence modeling. For a structured note, decompose contractual bond-like and optional payoffs, disclose credit and liquidity exposure, and explain why a headline coupon understates downside possibilities. Advanced XVA, intensity models and stochastic-rate derivatives remain optional depth beyond the confirmed course brief.
 
@@ -543,63 +546,63 @@ These are **model-dependent identities**, not general market laws. For assumptio
 
 **Discount factor** — flat continuously compounded rate:
 
-$$
+```math
 D(0,T)=e^{-rT}.
-$$
+```
 
 **Continuously compounded forward rate** between $T_1$ and $T_2$:
 
-$$
+```math
 f(T_1,T_2)=-\frac{\ln[D(0,T_2)/D(0,T_1)]}{T_2-T_1}.
-$$
+```
 
 **Equity forward** — known continuous dividend yield and idealized financing:
 
-$$
+```math
 F_0=S_0e^{(r-q)T}.
-$$
+```
 
 **Currency forward** — spot quoted in domestic currency per unit foreign:
 
-$$
+```math
 F_0=S_0e^{(r_d-r_f)T}.
-$$
+```
 
 **One-step binomial risk-neutral pricing weight** — under the stated model conditions:
 
-$$
+```math
 p^{\ast}=\frac{e^{r\Delta t}-d}{u-d}.
-$$
+```
 
 **Geometric Brownian motion** — positive diffusion-model prices:
 
-$$
+```math
 dS_t=\mu S_t\,dt+\sigma S_t\,dW_t.
-$$
+```
 
 **Itô's lemma** for a smooth function of GBM:
 
-$$
+```math
 df=\left(f_t+\mu S f_S+\frac12\sigma^2S^2f_{SS}\right)dt+\sigma S f_S\,dW.
-$$
+```
 
 **Black–Scholes–Merton PDE** — frictionless continuous dynamic hedging:
 
-$$
+```math
 V_t+\frac12\sigma^2S^2V_{SS}+(r-q)SV_S-rV=0.
-$$
+```
 
 **European put–call parity** — matched contracts and idealized assumptions:
 
-$$
+```math
 C-P=S_0e^{-qT}-Ke^{-rT}.
-$$
+```
 
 **Bond local price sensitivity** — duration/convexity approximation:
 
-$$
+```math
 \frac{\Delta P}{P}\approx-D_{mod}\Delta y+\frac12 C(\Delta y)^2.
-$$
+```
 
 **VaR and expected shortfall** are quantile and tail-loss measures, respectively, not equations independent of horizon, confidence level, distribution or estimation convention.
 
@@ -664,4 +667,4 @@ Design and document a toolkit covering a bond/discount curve, forward, fixed–f
 
 **Grounded in user-supplied course description:** corporate/bank market risks from FX, interest, commodity and equity markets; options, forwards, futures, swaps, structured notes and asset-backed securities; risk-management cases. **Grounded in additional user context:** Hull textbook, financial/interest-rate mathematics resources, Black–Scholes, Itô and stochastic processes. **Explicit optional extensions:** complex curve frameworks, HJM, stochastic volatility, XVA, credit derivative technicalities, detailed finite differences and regulatory risk measurement. None are labeled as official course requirements without lecture evidence.
 
-Once lecture slides, problems and named financial math books are supplied, replace the topic-only reading crosswalk with verified book chapters, lecture pages and assignments. Preserve instructor-specific model conventions when they differ from these generic benchmarks and document those differences rather than silently revising them.
+Use the lecture notes and problem sets already included in the archive to replace the topic-only reading crosswalk with verified lecture pages, assignment references and, where identifiable, textbook chapters. Preserve instructor-specific model conventions when they differ from these generic benchmarks and document those differences rather than silently revising them.
