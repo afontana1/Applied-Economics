@@ -52,7 +52,7 @@ The largest mistake at the outset is to skip constraints. School capacities are 
 Suppose agents have types and an allocation belongs to a feasible set. The first-best allocation for a utilitarian designer with transferable value would solve
 
 $$
-x^*(\theta)\in \arg\max_{x\in\mathcal X}\; W(x,\theta),
+x^{\ast}(\theta)\in \arg\max_{x\in\mathcal X}\; W(x,\theta),
 \qquad W(x,\theta)=\sum_{i=1}^{n}v_i(x,\theta_i).
 $$
 
@@ -122,7 +122,7 @@ The first-order condition is
 
 $$
 \frac{\partial\Pi(b\mid v)}{\partial b}=2v-4b=0
-\quad\Longrightarrow\quad b^*(v)=\frac{v}{2}.
+\quad\Longrightarrow\quad b^{\ast}(v)=\frac{v}{2}.
 $$
 
 The second derivative is negative, and checking boundary bids confirms the candidate. Because every type best responds to an opponent using the same rule, symmetric equilibrium is established. Notice that the first-price rule awards the object to the highest value **in equilibrium**, but bids are not truthful. This is a direct example of why efficient allocation and truthful bidding are different properties.
@@ -352,7 +352,7 @@ Suppose valuations are quasilinear and the designer can choose an allocation max
 Let the allocation chosen by the mechanism be
 
 $$
-x^*(\hat\theta)\in\arg\max_{x\in\mathcal X}
+x^{\ast}(\hat\theta)\in\arg\max_{x\in\mathcal X}
 \sum_j v_j(x,\hat\theta_j).
 $$
 
@@ -362,7 +362,7 @@ $$
 \boxed{\displaystyle
 p_i(\hat\theta)=
 \max_{x\in\mathcal X_{-i}}\sum_{j\ne i}v_j(x,\hat\theta_j)
--\sum_{j\ne i}v_j(x^*(\hat\theta),\hat\theta_j).
+-\sum_{j\ne i}v_j(x^{\ast}(\hat\theta),\hat\theta_j).
 }
 $$
 
@@ -372,8 +372,8 @@ Holding others' reports fixed, agent i's utility when their true type is used ca
 
 $$
 \begin{aligned}
-u_i&=v_i(x^*,\theta_i)-p_i\\
-&=\Big[v_i(x^*,\theta_i)+\sum_{j\ne i}v_j(x^*,\hat\theta_j)\Big]
+u_i&=v_i(x^{\ast},\theta_i)-p_i\\
+&=\Big[v_i(x^{\ast},\theta_i)+\sum_{j\ne i}v_j(x^{\ast},\hat\theta_j)\Big]
 -\underbrace{\max_{x\in\mathcal X_{-i}}\sum_{j\ne i}v_j(x,\hat\theta_j)}_{\text{independent of i's report}}.
 \end{aligned}
 $$
@@ -549,8 +549,8 @@ $$
 The maximum over the unit interval occurs at
 
 $$
-r^*=\frac12,
-\qquad R(r^*)=\frac5{12}.
+r^{\ast}=\frac12,
+\qquad R(r^{\ast})=\frac5{12}.
 $$
 
 Without a reserve, revenue is one-third. Under the model, the seller's optimal reserve raises expected revenue from one-third to five-twelfths while sometimes leaving the item unsold, even though a bidder has a positive value. **Revenue maximization sacrifices some allocative efficiency.** If the seller values retaining the item, the benchmark and threshold need to be reformulated.

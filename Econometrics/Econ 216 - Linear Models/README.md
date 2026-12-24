@@ -295,10 +295,10 @@ $$
 \beta_{short}=\beta+\gamma\frac{\mathrm{Cov}(x,z)}{\mathrm{Var}(x)}
 $$
 
-under $\mathrm{Cov}(x,u)=0$. With classical additive measurement error $x=x^*+v$, independent of the true regressor and structural error, the simple-regression probability limit is:
+under $\mathrm{Cov}(x,u)=0$. With classical additive measurement error $x=x^{\ast}+v$, independent of the true regressor and structural error, the simple-regression probability limit is:
 
 $$
-\mathrm{plim}\hat\beta=\beta\frac{\mathrm{Var}(x^*)}{\mathrm{Var}(x^*)+\mathrm{Var}(v)}.
+\mathrm{plim}\hat\beta=\beta\frac{\mathrm{Var}(x^{\ast})}{\mathrm{Var}(x^{\ast})+\mathrm{Var}(v)}.
 $$
 
 **Lab:** Simulate confounding, classical measurement error, and simultaneous causality separately. Diagnose differences in how naive regression behaves. Re-estimate a substantive model with three plausibly motivated specifications rather than stepwise significance filtering.

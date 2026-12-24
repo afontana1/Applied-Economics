@@ -299,7 +299,7 @@ with compensated demand evaluated at the initial utility level.
 
 $$
  c(w,y)=\min_{x\ge0}\{w\cdot x:f(x)\ge y\},\qquad
- \frac{\partial c(w,y)}{\partial w_i}=x_i^*(w,y)
+ \frac{\partial c(w,y)}{\partial w_i}=x_i^{\ast}(w,y)
 $$
 
 under the standard differentiability/regularity conditions for Shephard's lemma. A price-taking firm chooses output so that `p = MC(y)` **at an interior optimum**, provided producing covers relevant avoidable cost.
@@ -443,7 +443,7 @@ $$
 In a normal-form game, a Nash equilibrium `s*` satisfies
 
 $$
- u_i(s_i^*,s_{-i}^*)\ge u_i(s_i,s_{-i}^*)
+ u_i(s_i^{\ast},s_{-i}^{\ast})\ge u_i(s_i,s_{-i}^{\ast})
  \quad\text{for every feasible }s_i\text{ and each player }i.
 $$
 
@@ -473,7 +473,7 @@ $$
 **Core relationship:**
 
 $$
- SMB(Q^*)=SMC(Q^*),
+ SMB(Q^{\ast})=SMC(Q^{\ast}),
  \qquad SMC(Q)=PMC(Q)+MED(Q),
 $$
 

@@ -331,17 +331,17 @@ $$
 
 **Concepts.** Difference between a **Monte Carlo study** (repeat a known synthetic DGP) and a **bootstrap** (resample observed data under an implicit empirical approximation), pairs/case resampling, residual bootstrap, wild bootstrap, percentile intervals, bootstrap standard errors, coverage, heteroskedasticity, dependence, clustered sampling, and the need to preserve the dependence structure in resampling.
 
-For bootstrap replications $\widehat\theta^{*(1)},\ldots,\widehat\theta^{*(B)}$,
+For bootstrap replications $\widehat\theta^{\ast(1)},\ldots,\widehat\theta^{\ast(B)}$,
 
 $$
 \widehat{\mathrm{SE}}_{\mathrm{boot}}(\widehat\theta)
-=\sqrt{\frac{1}{B-1}\sum_{b=1}^B\left(\widehat\theta^{*(b)}-\overline\theta^*\right)^2}.
+=\sqrt{\frac{1}{B-1}\sum_{b=1}^B\left(\widehat\theta^{\ast(b)}-\overline\theta^{\ast}\right)^2}.
 $$
 
 An elementary wild residual bootstrap for a fixed-design regression starts with
 
 $$
-Y_i^*=X_i^\top\widehat\beta+\widehat u_i v_i,
+Y_i^{\ast}=X_i^\top\widehat\beta+\widehat u_i v_i,
 \qquad P(v_i=1)=P(v_i=-1)=\frac12.
 $$
 

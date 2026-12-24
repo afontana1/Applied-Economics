@@ -49,10 +49,10 @@ $$
 d(Tx,Ty)\leq q\,d(x,y),\qquad 0\leq q<1,
 $$
 
-then $T$ has a unique fixed point $x^*$ and iterates $x_{k+1}=T(x_k)$ converge to it. A standard a posteriori bound is
+then $T$ has a unique fixed point $x^{\ast}$ and iterates $x_{k+1}=T(x_k)$ converge to it. A standard a posteriori bound is
 
 $$
-d(x_k,x^*)\leq \frac{q}{1-q}d(x_k,x_{k-1}).
+d(x_k,x^{\ast})\leq \frac{q}{1-q}d(x_k,x_{k-1}).
 $$
 
 Confirm that the hypotheses actually hold. Do not infer contraction simply because a few iterations appear to converge.
@@ -72,11 +72,11 @@ $$
 The KKT conditions at a regular local maximum include
 
 $$
-\nabla f(x^*)-\sum_j\lambda_j^*\nabla g_j(x^*)=0,
+\nabla f(x^{\ast})-\sum_j\lambda_j^{\ast}\nabla g_j(x^{\ast})=0,
 $$
 
 $$
-g_j(x^*)\leq 0,\qquad \lambda_j^*\geq 0,\qquad \lambda_j^*g_j(x^*)=0.
+g_j(x^{\ast})\leq 0,\qquad \lambda_j^{\ast}\geq 0,\qquad \lambda_j^{\ast}g_j(x^{\ast})=0.
 $$
 
 With a concave objective and convex feasible set, appropriate regularity makes KKT sufficient for a global optimum. Shadow prices reflect the marginal value of relaxing a resource constraint **within that model**, not a universal observed market price. For integer decisions, LP relaxations can provide bounds but not necessarily implementable allocations.
@@ -94,7 +94,7 @@ $$
 An invariant distribution satisfies
 
 $$
-\mu^*=\mu^*P.
+\mu^{\ast}=\mu^{\ast}P.
 $$
 
 Uniqueness and convergence depend on structural conditions; finite irreducible, aperiodic chains have a unique stationary distribution approached from any initial distribution. Distinguish a realized path from the evolution of a probability distribution. A sample average along one simulated path requires suitable ergodicity to estimate stationary expectations.
@@ -236,7 +236,7 @@ $$
 If $I-\eta A$ is invertible, the candidate equilibrium is
 
 $$
-a^*=(I-\eta A)^{-1}b.
+a^{\ast}=(I-\eta A)^{-1}b.
 $$
 
 For $\eta\geq 0$ and a nonnegative $A$, a convenient sufficient condition for a unique nonnegative solution with $b\geq 0$ is $\eta\rho(A)<1$. If action constraints bind, complementarity conditions replace this simple expression. Strategic complements can magnify shocks through central network positions; strategic substitutes alter propagation patterns.
@@ -256,7 +256,7 @@ For welfare-maximization games the ratio convention is usually adjusted. Clarify
 **Pigou congestion example:** a unit mass chooses one of two routes: a route with latency $x$ when its load is $x$, and a route with constant latency $1$. At the nonatomic Wardrop equilibrium all traffic may use the variable-cost route, social cost $1$. The social optimum allocates $x=1/2$ to the variable route, yielding
 
 $$
-C^*=\left(\frac12\right)^2+\left(1-\frac12\right)=\frac34,
+C^{\ast}=\left(\frac12\right)^2+\left(1-\frac12\right)=\frac34,
 \qquad \mathrm{PoA}=\frac{4}{3}.
 $$
 
@@ -302,14 +302,14 @@ In a single-object private-values auction, the second-price sealed-bid rule allo
 The broader Vickrey–Clarke–Groves construction selects an allocation maximizing total reported valuations:
 
 $$
-a^*(\hat\theta)\in\arg\max_{a\in\mathcal A}\sum_i v_i(a;\hat\theta_i).
+a^{\ast}(\hat\theta)\in\arg\max_{a\in\mathcal A}\sum_i v_i(a;\hat\theta_i).
 $$
 
 A canonical VCG payment for $i$ is
 
 $$
 p_i=h_i(\hat\theta_{-i})-
-\sum_{j\ne i}v_j(a^*(\hat\theta);\hat\theta_j),
+\sum_{j\ne i}v_j(a^{\ast}(\hat\theta);\hat\theta_j),
 $$
 
 where $h_i$ does not depend on $i$'s own reported type. For the Clarke pivot choice, $h_i$ is the maximum welfare attainable by the other agents without $i$. Exact allocation maximization may be combinatorially expensive; approximate allocation can destroy the incentive guarantees unless the mechanism is designed carefully.
